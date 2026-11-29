@@ -23,6 +23,7 @@ subagent/
 ├── agents/              # Sample agent definitions
 │   ├── scout.md         # Fast recon, returns compressed context
 │   ├── planner.md       # Creates implementation plans
+│   ├── researcher.md    # Researches local Git repositories
 │   ├── reviewer.md      # Code review
 │   └── worker.md        # General-purpose (full capabilities)
 └── prompts/             # Workflow presets (prompt templates)
@@ -33,26 +34,28 @@ subagent/
 
 ## Installation
 
-From the repository root, symlink the files:
+Install pi and ensure `pi` is on your PATH. From the repository root, link the extension, sample agents, and prompts using a shell with symlink support:
 
 ```bash
 # Symlink the extension (must be in a subdirectory with index.ts)
 mkdir -p ~/.pi/agent/extensions/subagent
-ln -sf "$(pwd)/packages/coding-agent/examples/extensions/subagent/index.ts" ~/.pi/agent/extensions/subagent/index.ts
-ln -sf "$(pwd)/packages/coding-agent/examples/extensions/subagent/agents.ts" ~/.pi/agent/extensions/subagent/agents.ts
+ln -sf "$(pwd)/index.ts" ~/.pi/agent/extensions/subagent/index.ts
+ln -sf "$(pwd)/agents.ts" ~/.pi/agent/extensions/subagent/agents.ts
 
 # Symlink agents
 mkdir -p ~/.pi/agent/agents
-for f in packages/coding-agent/examples/extensions/subagent/agents/*.md; do
+for f in agents/*.md; do
   ln -sf "$(pwd)/$f" ~/.pi/agent/agents/$(basename "$f")
 done
 
 # Symlink workflow prompts
 mkdir -p ~/.pi/agent/prompts
-for f in packages/coding-agent/examples/extensions/subagent/prompts/*.md; do
+for f in prompts/*.md; do
   ln -sf "$(pwd)/$f" ~/.pi/agent/prompts/$(basename "$f")
 done
 ```
+
+The links depend on this checkout remaining in place. Restart pi after installation. The sample agents specify models that must be available in your pi configuration; edit their definitions to use other models if needed.
 
 ## Security Model
 
@@ -153,8 +156,13 @@ Project agents override user agents with the same name when `agentScope: "both"`
 |-------|---------|-------|-------|
 | `scout` | Fast codebase recon | Haiku | read, grep, find, ls, bash |
 | `planner` | Implementation plans | Sonnet | read, grep, find, ls |
+| `researcher` | Research in local Git repositories | Inherited | read, grep, find, ls, bash |
 | `reviewer` | Code review | Sonnet | read, grep, find, ls, bash |
 | `worker` | General-purpose | Sonnet | (all default) |
+
+### Local researcher setup
+
+Replace `<PATH_TO_LOCAL_GIT_REPOSITORIES>` in `agents/researcher.md` to set the default repository directory, or provide a directory in each task. The installed agent is a symlink, so editing it changes the checkout; replace it with a copy first for a personal configuration. The researcher uses local sources only; its read-only restrictions are instructions, not a sandbox.
 
 ## Workflow Prompts
 
