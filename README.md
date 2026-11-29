@@ -55,7 +55,7 @@ for f in prompts/*.md; do
 done
 ```
 
-The links depend on this checkout remaining in place. Restart pi after installation. The sample agents specify models that must be available in your pi configuration; edit their definitions to use other models if needed.
+The links depend on this checkout remaining in place. Restart pi after installation. The sample agents inherit the dispatching session's model and thinking level; add a `model` to an agent definition to override the model.
 
 ## Security Model
 
@@ -152,13 +152,15 @@ Project agents override user agents with the same name when `agentScope: "both"`
 
 ## Sample Agents
 
-| Agent | Purpose | Model | Tools |
-|-------|---------|-------|-------|
-| `scout` | Fast codebase recon | Haiku | read, grep, find, ls, bash |
-| `planner` | Implementation plans | Sonnet | read, grep, find, ls |
-| `researcher` | Research in local Git repositories | Inherited | read, grep, find, ls, bash |
-| `reviewer` | Code review | Sonnet | read, grep, find, ls, bash |
-| `worker` | General-purpose | Sonnet | (all default) |
+All sample agents inherit the dispatching session's model and thinking level.
+
+| Agent | Purpose | Tools |
+|-------|---------|-------|
+| `scout` | Fast codebase recon | read, grep, find, ls, bash |
+| `planner` | Implementation plans | read, grep, find, ls |
+| `researcher` | Research in local Git repositories | read, grep, find, ls, bash |
+| `reviewer` | Code review | read, grep, find, ls, bash |
+| `worker` | General-purpose | (all default) |
 
 ### Local researcher setup
 
